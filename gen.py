@@ -124,7 +124,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
   <table class="stack" id="setTbl"></table>
   </div>
   <h2>Zmena za 24 hodín</h2>
-  <div class="sub">Produkty, ktorých stav sa zmenil za posledných 24 hodín pred snímkou (▲ príjem, ▼ úbytok).</div>
+  <div class="sub">Skutočné pohyby za posledných 24 hodín pred snímkou – predaj podľa objednávok, bez dočasných vratiek z Ecosunu (▲ príjem, ▼ úbytok).</div>
   <table class="stack" id="chgTbl"></table>
   <h2 style="margin-top:28px">Sklad</h2>
   <div class="warn" id="stale" hidden></div>
@@ -179,7 +179,7 @@ function chgTable(){
   const L=D.chg||[];
   if(!L.length){$("chgTbl").innerHTML=`<tbody><tr><td class="empty">Za posledných 24 hodín sa stav skladu nezmenil.</td></tr></tbody>`;return}
   $("chgTbl").innerHTML=`<thead><tr><th>Kód</th><th>Produkt</th><th class="num">Zmena</th><th class="num">Stav</th><th class="num">Minimum</th></tr></thead><tbody>`+
-   L.map(r=>`<tr><td class="code">${esc(r.c)}</td><td>${esc(r.n)}${it(r.c)}</td><td class="num">${dd(r.d)}</td><td class="num ${r.a<0?"neg":""}">${n(r.a)}</td><td class="num">${n(r.m)}</td></tr>`).join("")+`</tbody>`;
+   L.map(r=>`<tr><td class="code">${esc(r.c)}</td><td>${esc(r.n)}${it(r.c)}${r.w?`<br><span class="sub" style="font-size:12px">${esc(r.w)}</span>`:""}</td><td class="num">${dd(r.d)}</td><td class="num ${r.a<0?"neg":""}">${n(r.a)}</td><td class="num">${n(r.m)}</td></tr>`).join("")+`</tbody>`;
 }
 function table(){
   const q=$("q").value.trim().toLowerCase(),list=D[tab].filter(r=>!q||(r.c+" "+r.n).toLowerCase().includes(q));
